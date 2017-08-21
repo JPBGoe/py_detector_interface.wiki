@@ -43,7 +43,7 @@ HDF5 path                   Datatype            Content
 /data/photons               n x 7 numpy array   each row is a photon
 /data/interaction           m x 5 numpy array   each row is an interaction of a photon at the detector
 /history/parent             ExternalLink        Link to the input file
-/info/package               string              version Backengine code version
+/info/package_version       string              Backengine code version
 /params/geom/detectorDist   numpy float_        Detector distance
 /params/geom/pixelWidth     numpy float_        Pixel width (x)
 /params/geom/pixelHeight    numpy float_        Pixel height (y)
