@@ -16,10 +16,10 @@ HDF5 path                   Datatype            Content
 /data/angle                                     Euler angles applied to atomic positions
 /history/parent/detail      ExternalLink        Details of parent data
 /history/parent/parent      ExternalLink        Parent data, hierarchical
-/info/package                                   version Backengine code version
+/info/package_version                           Backengine code version
 /info/contact                                   Support contact
-/info/data                                      description Data documentation
-/info/method                                    description Method documentation
+/info/data_description                          Data documentation
+/info/method_description                        Method documentation
 /params/geom/detectorDist    float              Detector distance
 /params/geom/pixelWidth      float              Pixel width (x)
 /params/geom/pixelHeight     float              Pixel height (y)
