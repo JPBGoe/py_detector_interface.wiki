@@ -6,13 +6,59 @@ HDF5 files are used as input and output of the simulation. They store the inform
 Requirements and datastructures of the input HDF5 file
 ```````````````````````````````````````````````````````
 
+In front of a detector is usually a diffraction area. Here the output of the singFEL diffractor is used. Its output file has the following structure:
+
+==========================  ==================  ===============================
+HDF5 path                   Datatype            Content
+==========================  ==================  ===============================
+/data/data                  2D numpy array      integrated intensity per pixel
+/data/diffr                 2D numpy array      integrated intensity per pixel converted to photon count (Poissonized)
+/data/angle                                     Euler angles applied to atomic positions
+/history/parent/detail      ExternalLink        Details of parent data
+/history/parent/parent      ExternalLink        Parent data, hierarchical
+/info/package                                   version Backengine code version
+/info/contact                                   Support contact
+/info/data                                      description Data documentation
+/info/method                                    description Method documentation
+/params/geom/detectorDist    float              Detector distance
+/params/geom/pixelWidth      float              Pixel width (x)
+/params/geom/pixelHeight     float              Pixel height (y)
+/params/geom/mask                               Masked pixels
+/params/beam/photonEnergy                       Central photon energy
+/params/beam/photons                            Number of photons in beam
+/params/beam/focusArea                          Beam focus area
+/params/info                                    Input parameter for backengine code
+==========================  ==================  ===============================
+
+
+
 
 Requirements and datastructures of the output HDF5 file
 ````````````````````````````````````````````````````````
 
-There are 3 data sets added to the output file, while the data from the input file is linked in.
+==========================  ==================  ===============================
+HDF5 path                   Datatype            Content
+==========================  ==================  ===============================
+/data/data                  2D numpy array      each element is a charge detected at that spot of the detector
+/data/photons               n x 7 numpy array   each row is a photon
+/data/interaction           m x 5 numpy array   each row is an interaction of a photon at the detector
+/history/parent             ExternalLink        Link to the input file
+/info/package               string              version Backengine code version
+/params/geom/detectorDist   numpy float_        Detector distance
+/params/geom/pixelWidth     numpy float_        Pixel width (x)
+/params/geom/pixelHeight    numpy float_        Pixel height (y)
+/params/beam/photonEnergy   numpy float_        Central photon energy
+==========================  ==================  ===============================
 
-The first additional data set contains the used photons. It is a numpy array with dimensions n x 7 where n is the number of photons::
+Description of the arrays
+`````````````````````````
+data/data
+
+This data set includes an array such as data/data, where the simulated and propagated charge per detector pixel is stored in
+
+data/photons
+
+This numpy array (n x 7) stores the n photons used in this experiment. Each row (i elem n) represents a photon::
 
 - [i,0] = position of the photon in x
 - [i,1] = position of the photon in y
@@ -21,3 +67,13 @@ The first additional data set contains the used photons. It is a numpy array wit
 - [i,4] = direction of the photon in y
 - [i,5] = direction of the photon in z
 - [i,6] = energy of the photon
+
+data/interactions
+
+This numpy array (m x 5) recordes the interactions of the photons with the detector. Each row (j elem m) represents an interaction::
+
+- [i,0] = position at the detector of the deposited energy in x
+- [i,1] = position at the detector of the deposited energy in y
+- [i,2] = position at the detector of the deposited energy in z
+- [i,3] = time of the deposition of energy
+- [i,4] = deposited energy of the photon at the detector
