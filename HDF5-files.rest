@@ -1,0 +1,23 @@
+HDF5 files
+''''''''''
+
+HDF5 files are used as input and output of the simulation. They store the information of the previous simulation steps as well as information of intermediate calculations of this detector. Inside of such files an hierachical structure with groups and data sets exsists. data sets contain data and groups contain other groups or data sets.
+
+Requirements and datastructures of the input HDF5 file
+```````````````````````````````````````````````````````
+
+
+Requirements and datastructures of the output HDF5 file
+````````````````````````````````````````````````````````
+
+There are 3 data sets added to the output file, while the data from the input file is linked in.
+
+The first additional data set contains the used photons. It is a numpy array with dimensions n x 7 where n is the number of photons::
+
+- [i,0] = position of the photon in x
+- [i,1] = position of the photon in y
+- [i,2] = position of the photon in z
+- [i,3] = direction of the photon in x
+- [i,4] = direction of the photon in y
+- [i,5] = direction of the photon in z
+- [i,6] = energy of the photon
