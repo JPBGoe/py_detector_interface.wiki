@@ -40,7 +40,7 @@ Requirements and datastructures of the output HDF5 file
 HDF5 path                   Datatype            Content
 ==========================  ==================  ===============================
 /data/data                  2D numpy array      each element is a charge detected at that spot of the detector
-/data/photons               n x 7 numpy array   each row is a photon
+/data/photons               2D numpy array      each element contains the number of photon it has
 /data/interaction           m x 5 numpy array   each row is an interaction of a photon at the detector
 /history/parent             ExternalLink        Link to the input file
 /info/package_version       string              Backengine code version
