@@ -58,15 +58,7 @@ This data set includes an array such as data/data, where the simulated and propa
 
 data/photons
 
-This numpy array (n x 7) stores the n photons used in this experiment. Each row (i elem n) represents a photon::
-
-- [i,0] = position of the photon in x
-- [i,1] = position of the photon in y
-- [i,2] = position of the photon in z
-- [i,3] = direction of the photon in x
-- [i,4] = direction of the photon in y
-- [i,5] = direction of the photon in z
-- [i,6] = energy of the photon
+the data/data of the input file but converted to a numpy array
 
 data/interactions
 
